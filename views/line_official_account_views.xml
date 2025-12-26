@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_line_official_account_list" model="ir.ui.view">
+        <field name="name">line.official.account.list</field>
+        <field name="model">line.official.account</field>
+        <field name="arch" type="xml">
+            <list string="Line Official Accounts">
+                <field name="name"/>
+                <field name="channel_id"/>
+                <field name="line_official_account_user_id"/>
+                <field name="line_user_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_line_official_account_form" model="ir.ui.view">
+        <field name="name">line.official.account.form</field>
+        <field name="model">line.official.account</field>
+        <field name="arch" type="xml">
+            <form string="Line Official Account">
+                <sheet>
+                    <group>
+                        <field name="name" class="oe_inline"/>
+                    </group>
+
+                    <group col="2">
+                        <group>
+                            <field name="channel_id"/>
+                            <field name="access_token" password="True"/>
+                        </group>
+                        <group>
+                            <field name="line_official_account_user_id"/>
+                            <field name="channel_secret" password="True"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <button name="action_get_line_official_account_user_id"
+                                type="object"
+                                string="Get Line Official Account User ID"
+                                class="oe_highlight"/>
+                        <div class="o_form_label text-muted">
+                            Before Using Get Friends, Please Make Sure Your Account is Verified
+                        </div>
+
+                        <button name="action_get_friends"
+                                type="object"
+                                string="Get Friends"
+                                class="btn-secondary"/>
+                    </group>
+
+                    <group col="2">
+                        <group>
+                            <field name="notify_user_ids" widget="many2many_tags"/>
+                        </group>
+                        <group>
+                            <field name="line_user_count" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_line_official_account" model="ir.actions.act_window">
+        <field name="name">Line Official Accounts</field>
+        <field name="res_model">line.official.account</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

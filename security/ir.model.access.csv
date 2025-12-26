@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_line_official_account_user,access_line_official_account_user,model_line_official_account,base.group_user,1,1,1,1
+access_line_user_user,access_line_user_user,model_line_user,base.group_user,1,1,1,1
+access_line_message_user,access_line_message_user,model_line_message,base.group_user,1,1,1,1

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_line_connector_root" name="Line Connector" sequence="10"/>
+
+    <menuitem id="menu_line_official_accounts" name="Line Official Accounts"
+              parent="menu_line_connector_root" sequence="10"
+              action="action_line_official_account"/>
+
+    <menuitem id="menu_line_users" name="Line Users"
+              parent="menu_line_connector_root" sequence="20"
+              action="action_line_user"/>
+
+    <menuitem id="menu_line_messages" name="Line Messages"
+              parent="menu_line_connector_root" sequence="30"
+              action="action_line_message"/>
+</odoo>

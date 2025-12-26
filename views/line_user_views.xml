@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_line_user_list" model="ir.ui.view">
+        <field name="name">line.user.list</field>
+        <field name="model">line.user</field>
+        <field name="arch" type="xml">
+            <list string="Line Users">
+                <field name="name"/>
+                <field name="line_user_id"/>
+                <field name="official_account_id"/>
+                <field name="partner_id"/>
+                <field name="following"/>
+                <field name="create_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_line_user_form" model="ir.ui.view">
+        <field name="name">line.user.form</field>
+        <field name="model">line.user</field>
+        <field name="arch" type="xml">
+            <form string="Line User">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="line_user_id"/>
+                        <field name="official_account_id"/>
+                        <field name="partner_id"/>
+                        <field name="following"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Messages">
+                            <field name="message_ids">
+                                <list editable="bottom">
+                                    <field name="create_date" string="Created on"/>
+                                    <field name="line_message_type" string="Line Message Type"/>
+                                    <field name="body" string="Body"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_line_user" model="ir.actions.act_window">
+        <field name="name">Line Users</field>
+        <field name="res_model">line.user</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
